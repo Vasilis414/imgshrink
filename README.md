@@ -29,6 +29,12 @@ pip install git+https://github.com/Vasilis414/imgshrink.git
 [pipx](https://pipx.pypa.io/) works too:
 `pipx install git+https://github.com/Vasilis414/imgshrink.git`.
 
+For HEIC/HEIF photos (e.g. from an iPhone), install the optional `heic` extra:
+
+```sh
+pip install "imgshrink[heic] @ git+https://github.com/Vasilis414/imgshrink.git"
+```
+
 It is not on PyPI yet (coming).
 
 ## Usage
@@ -60,6 +66,14 @@ imgshrink photos -r --in-place             # replace the originals
 | `-n`, `--dry-run` | Show sizes and savings only |
 
 Reads JPEG, PNG and WebP. BMP, TIFF and GIF are converted when you pass `--format`.
+With the optional `heic` extra installed, HEIC and HEIF files are also read and
+included in directory scans. They are input-only, so choose an output format:
+
+```sh
+imgshrink photos -r --format webp
+```
+
+Without the extra, directory scans ignore HEIC/HEIF files.
 
 Exit code is 0 if anything succeeded (failures are listed), 1 if every file
 failed or no images were found, and 2 for bad arguments.
