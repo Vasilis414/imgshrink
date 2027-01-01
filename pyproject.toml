@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "imgshrink"
+dynamic = ["version"]
+description = "Batch compress, resize and convert images locally, without touching the originals"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Vasilis Papaspyrou" }]
+keywords = ["image", "compress", "resize", "webp", "jpeg", "png", "exif", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+]
+dependencies = ["Pillow>=11.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+imgshrink = "imgshrink.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Vasilis414/imgshrink"
+Issues = "https://github.com/Vasilis414/imgshrink/issues"
+
+[tool.hatch.version]
+path = "src/imgshrink/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/imgshrink"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
