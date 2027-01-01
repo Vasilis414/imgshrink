@@ -30,6 +30,7 @@ dependencies = ["Pillow>=11.0"]
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
+heic = ["pillow-heif"]
 
 [project.scripts]
 imgshrink = "imgshrink.cli:main"

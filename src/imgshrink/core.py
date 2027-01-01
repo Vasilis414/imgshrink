@@ -11,11 +11,22 @@ from pathlib import Path
 
 from PIL import Image, ImageOps, PngImagePlugin
 
+try:
+    from pillow_heif import register_heif_opener
+except ImportError:
+    HEIF_AVAILABLE = False
+else:
+    register_heif_opener()
+    HEIF_AVAILABLE = True
+
 #: Formats that can be written, with the extension used for new names.
 OUTPUT_FORMATS = {"JPEG": ".jpg", "PNG": ".png", "WEBP": ".webp"}
 EXTENSIONS = {".jpg": "JPEG", ".jpeg": "JPEG", ".png": "PNG", ".webp": "WEBP"}
 #: Extensions picked up when scanning a directory.
+HEIF_EXTENSIONS = frozenset({".heic", ".heif"})
 SCAN_EXTENSIONS = frozenset(EXTENSIONS) | {".gif", ".bmp", ".tif", ".tiff"}
+if HEIF_AVAILABLE:
+    SCAN_EXTENSIONS |= HEIF_EXTENSIONS
 MIN_TARGET_QUALITY = 10
 XMP_KEY = "XML:com.adobe.xmp"
 
@@ -275,6 +286,13 @@ class Processor:
         try:
             return self._process(source, relative)
         except Image.UnidentifiedImageError:
+            if not HEIF_AVAILABLE and source.suffix.lower() in HEIF_EXTENSIONS:
+                return Result(
+                    source,
+                    "failed",
+                    note='HEIC/HEIF support requires the heic extra: '
+                    'pip install "imgshrink[heic] @ git+https://github.com/Vasilis414/imgshrink.git"',
+                )
             return Result(source, "failed", note="not an image, or damaged beyond reading")
         except Exception as error:  # noqa: BLE001 - one bad file must not stop the batch
             return Result(source, "failed", note=str(error) or type(error).__name__)
